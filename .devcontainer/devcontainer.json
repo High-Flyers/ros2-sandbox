@@ -1,0 +1,17 @@
+ {
+  "name": "ROS HF Dev Container",
+  "image": "ghcr.io/high-flyers/ros-core:latest",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.cpptools",
+        "ms-python.python"
+      ]
+    }
+  },
+
+  "postCreateCommand": "echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc",
+  "remoteUser": "root"
+}
