@@ -1,17 +1,35 @@
- {
-  "name": "ROS HF Dev Container",
-  "image": "ghcr.io/high-flyers/ros-core:latest",
-
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "ms-azuretools.vscode-docker",
-        "ms-vscode.cpptools",
-        "ms-python.python"
-      ]
-    }
-  },
-
-  "postCreateCommand": "echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc",
-  "remoteUser": "root"
+{
+    "name": "ROS2 DevContainer",
+    "image": "ghcr.io/high-flyers/ros-core:latest",
+    "remoteUser": "hf",
+    "runArgs": [
+        "--network=host",
+        "--ipc=host",
+        "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
+        "${localEnv:DOCKER_GPU_PARAM}",
+        "--privileged"
+    ],
+    "workspaceMount": "source=${localWorkspaceFolder}/,target=/home/hf/ws/src/ros_sandbox,type=bind,consistency=cached",
+    "workspaceFolder": "/home/hf/ws/src/ros_sandbox",
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}",
+        "ROS_DOMAIN_ID": "0",
+        "NVIDIA_VISIBLE_DEVICES": "all",
+        "NVIDIA_DRIVER_CAPABILITIES": "all",
+        "ROS_DISTRO": "humble"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-vscode.cpptools",
+                "ms-iot.vscode-ros",
+                "twxs.cmake",
+                "ms-vscode.cpptools-extension-pack",
+                "vivaxy.vscode-conventional-commits",
+            ]
+        }
+    },
+    "onCreateCommand": "./scripts/build.sh ./ --symlink-install",
+    
 }
